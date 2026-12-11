@@ -1,6 +1,13 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import { rateLimit } from "express-rate-limit";
+import { prisma } from "./config/prisma.js";
+import { UserRepository } from "./repositories/userRepository.js";
+import { AuthService } from "./services/authService.js";
+import { AuthController } from "./controllers/authController.js";
+import { createAuthRouter } from "./routes/authRoutes.js";
+import { errorMiddleware } from "./middleware/errorMiddleware.js";
 
 export function createApp() {
   const app = express();
@@ -9,10 +16,31 @@ export function createApp() {
   app.use(helmet());
   app.use(cors({ origin: process.env.CORS_ORIGIN || "http://localhost:5173" }));
   app.use(express.json());
+  app.use(
+    rateLimit({
+      windowMs: 15 * 60 * 1000,
+      limit: 300,
+      standardHeaders: "draft-7",
+      legacyHeaders: false,
+    }),
+  );
+
+  const users = new UserRepository(prisma);
+  const auth = new AuthService(users);
+  const authController = new AuthController(auth);
+
+  app.use("/api/auth", createAuthRouter(authController));
 
   app.get("/api/health", (_req, res) => {
     res.status(200).json({ status: "ok" });
   });
+
+  app.use((_req, res) => {
+    res.status(404).json({
+      error: { code: "NOT_FOUND", message: "Route not found" },
+    });
+  });
+  app.use(errorMiddleware);
 
   return app;
 }
