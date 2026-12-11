@@ -19,6 +19,7 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
     "prisma:seed": "tsx prisma/seed.ts",
+    "prisma:seed:events": "tsx prisma/seed-events.ts",
     "prisma:studio": "prisma studio"
   },
   "keywords": [],

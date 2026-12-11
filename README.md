@@ -142,6 +142,15 @@ cd backend
 npm run prisma:seed
 ```
 
+To add the sample Music, Conference, Sports, and Arts events:
+
+```bash
+cd backend
+npm run prisma:seed:events
+```
+
+This is safe to rerun: existing sample event codes are left unchanged, including their current availability after bookings.
+
 ## API Overview
 
 - `POST /api/auth/register`
