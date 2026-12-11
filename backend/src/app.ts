@@ -7,6 +7,10 @@ import { UserRepository } from "./repositories/userRepository.js";
 import { AuthService } from "./services/authService.js";
 import { AuthController } from "./controllers/authController.js";
 import { createAuthRouter } from "./routes/authRoutes.js";
+import { EventRepository } from "./repositories/eventRepository.js";
+import { EventService } from "./services/eventService.js";
+import { EventController } from "./controllers/eventController.js";
+import { createEventRouter } from "./routes/eventRoutes.js";
 import { errorMiddleware } from "./middleware/errorMiddleware.js";
 
 export function createApp() {
@@ -30,6 +34,8 @@ export function createApp() {
   const authController = new AuthController(auth);
 
   app.use("/api/auth", createAuthRouter(authController));
+  const events = new EventService(new EventRepository(prisma));
+  app.use("/api/events", createEventRouter(new EventController(events)));
 
   app.get("/api/health", (_req, res) => {
     res.status(200).json({ status: "ok" });
