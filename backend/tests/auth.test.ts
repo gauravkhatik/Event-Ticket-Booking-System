@@ -9,6 +9,7 @@ import { AppError } from "../src/utils/appError.js";
 import { authMiddleware } from "../src/middleware/authMiddleware.js";
 import { errorMiddleware } from "../src/middleware/errorMiddleware.js";
 import { requireRole } from "../src/middleware/roleMiddleware.js";
+import { AuthController } from "../src/controllers/authController.js";
 
 process.env.JWT_SECRET = "test-secret";
 
@@ -151,6 +152,32 @@ describe("JWT middleware", () => {
       .get("/protected-test")
       .set("Authorization", `Bearer ${expired}`);
     expect(response.status).toBe(401);
+  });
+});
+
+describe("admin bootstrap", () => {
+  it("fails closed when the bootstrap token is missing", async () => {
+    delete process.env.ADMIN_BOOTSTRAP_TOKEN;
+    const controller = new AuthController({
+      bootstrapAdmin: async () => {
+        throw new Error("bootstrap should not be called");
+      },
+    } as never);
+    let received: unknown;
+    const req = {
+      header: () => undefined,
+      body: {},
+    };
+    const res = {
+      status: () => res,
+      json: () => res,
+    };
+
+    await controller.bootstrapAdmin(req as never, res as never, (error) => {
+      received = error;
+    });
+
+    expect(received).toMatchObject<AppError>({ statusCode: 403 });
   });
 });
 

@@ -25,7 +25,9 @@ export class AuthController {
 
   bootstrapAdmin = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      if (req.header("x-admin-bootstrap-token") !== process.env.ADMIN_BOOTSTRAP_TOKEN) {
+      const configuredToken = process.env.ADMIN_BOOTSTRAP_TOKEN?.trim();
+      const suppliedToken = req.header("x-admin-bootstrap-token")?.trim();
+      if (!configuredToken || !suppliedToken || suppliedToken !== configuredToken) {
         throw new AppError(403, "Invalid admin bootstrap token", "FORBIDDEN");
       }
       const result = await this.auth.bootstrapAdmin(req.body);
