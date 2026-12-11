@@ -11,6 +11,10 @@ import { EventRepository } from "./repositories/eventRepository.js";
 import { EventService } from "./services/eventService.js";
 import { EventController } from "./controllers/eventController.js";
 import { createEventRouter } from "./routes/eventRoutes.js";
+import { BookingRepository } from "./repositories/bookingRepository.js";
+import { BookingService } from "./services/bookingService.js";
+import { BookingController } from "./controllers/bookingController.js";
+import { createBookingRouter } from "./routes/bookingRoutes.js";
 import { errorMiddleware } from "./middleware/errorMiddleware.js";
 
 export function createApp() {
@@ -36,6 +40,8 @@ export function createApp() {
   app.use("/api/auth", createAuthRouter(authController));
   const events = new EventService(new EventRepository(prisma));
   app.use("/api/events", createEventRouter(new EventController(events)));
+  const bookings = new BookingService(new BookingRepository(prisma));
+  app.use("/api", createBookingRouter(new BookingController(bookings)));
 
   app.get("/api/health", (_req, res) => {
     res.status(200).json({ status: "ok" });
