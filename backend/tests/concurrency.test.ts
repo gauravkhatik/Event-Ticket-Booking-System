@@ -30,8 +30,10 @@ describe("booking concurrency", () => {
   });
 
   afterAll(async () => {
-    await prisma.booking.deleteMany({ where: { userId } });
-    await prisma.event.deleteMany({ where: { id: eventId } });
+    await prisma.booking.deleteMany({
+      where: { event: { eventCode: { startsWith: "CONCURRENT-" } } },
+    });
+    await prisma.event.deleteMany({ where: { eventCode: { startsWith: "CONCURRENT-" } } });
     await prisma.user.deleteMany({ where: { id: userId } });
     await prisma.$disconnect();
   });
