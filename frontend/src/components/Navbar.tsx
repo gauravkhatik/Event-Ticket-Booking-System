@@ -18,10 +18,17 @@ export function Navbar() {
             Discover
           </NavLink>
           {user && (
-            <NavLink to="/bookings" className="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">
-              <CalendarDays className="mr-1 inline" size={16} />
-              My bookings
-            </NavLink>
+            <>
+              <NavLink to="/bookings" className="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">
+                <CalendarDays className="mr-1 inline" size={16} />
+                My bookings
+              </NavLink>
+              {user.role === "ADMIN" && (
+                <NavLink to="/admin" className="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">
+                  Admin
+                </NavLink>
+              )}
+            </>
           )}
           {user ? (
             <button onClick={logout} className="ml-1 inline-flex items-center gap-1 rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">

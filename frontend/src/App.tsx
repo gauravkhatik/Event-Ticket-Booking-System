@@ -6,6 +6,7 @@ import { LoginPage, RegisterPage } from "./pages/AuthPages";
 import { BookingsPage } from "./pages/BookingsPage";
 import { EventDetailsPage } from "./pages/EventDetailsPage";
 import { EventsPage } from "./pages/EventsPage";
+import { AdminPage } from "./pages/AdminPage";
 
 export default function App() {
   return (
@@ -19,6 +20,9 @@ export default function App() {
             <Route path="/register" element={<RegisterPage />} />
             <Route element={<ProtectedRoute />}>
               <Route path="/bookings" element={<BookingsPage />} />
+            </Route>
+            <Route element={<ProtectedRoute admin />}>
+              <Route path="/admin" element={<AdminPage />} />
             </Route>
           </Route>
         </Routes>
