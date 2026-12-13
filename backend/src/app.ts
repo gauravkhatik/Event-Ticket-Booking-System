@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import helmet from "helmet";
+import * as helmetModule from "helmet";
 import { rateLimit } from "express-rate-limit";
 import { prisma } from "./config/prisma.js";
 import { UserRepository } from "./repositories/userRepository.js";
@@ -25,7 +25,7 @@ export function createApp() {
   const app = express();
 
   app.disable("x-powered-by");
-  app.use(helmet());
+  app.use(helmetModule.default());
   app.use(cors({ origin: process.env.CORS_ORIGIN || "http://localhost:5173" }));
   app.use(express.json());
   app.use(
