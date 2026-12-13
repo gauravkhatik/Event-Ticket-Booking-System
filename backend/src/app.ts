@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import helmet from "helmet";
+import { default as helmet } from "helmet";
 import { rateLimit } from "express-rate-limit";
 import { prisma } from "./config/prisma.js";
 import { UserRepository } from "./repositories/userRepository.js";
