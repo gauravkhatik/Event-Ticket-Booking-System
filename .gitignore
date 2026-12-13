@@ -9,3 +9,4 @@ backend/.env
 backend/prisma/*.db
 frontend/.env
 
+.neon
